@@ -1,12 +1,17 @@
 import joblib
 import numpy as np
 from fastapi import FastAPI,HTTPException
+from pathlib import Path
+from fastapi.responses import FileResponse
 from pydantic import BaseModel,Field
 import uvicorn
 
 
 app = FastAPI(title="custometr_churn_api",description= "api serviece provided by fast api",
               version="1.0.0")
+
+
+BASE_DIR = Path(__file__).resolve().parent
 
 try:
     model = joblib.load("churn_model.pkl")
@@ -26,6 +31,11 @@ class CustomerOutput(BaseModel):
 @app.get("/")
 def home():
     return {"message":"welcome tO customer churn prediction api"}
+
+
+@app.get("/ui")
+def serve_ui():
+    return FileResponse(BASE_DIR / "home.html")
 
 @app.get("/health")
 def health_check():

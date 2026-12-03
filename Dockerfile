@@ -1,14 +1,15 @@
-from python:3.13-slim
+FROM python:3.13-slim
 
-workdir /main
+WORKDIR /main
 
-copy requirements.txt .
+COPY requirements.txt .
 
-run pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-copy main.py . 
-copy  churn_model.pkl .
+COPY main.py . 
+COPY home.html .
+COPY  churn_model.pkl .
 
-expose 8080
+EXPOSE 8080
 
 CMD ["python","main.py"]

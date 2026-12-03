@@ -1,0 +1,8 @@
+/__pycache__
+/.pytest_cache
+/venv
+/.github
+screen.png
+model.py
+.gitignore
+test_api.py
